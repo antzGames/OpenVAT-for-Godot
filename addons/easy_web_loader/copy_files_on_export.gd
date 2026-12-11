@@ -13,18 +13,12 @@ func _get_name() -> String:
 
 
 func _export_begin(features: PackedStringArray, _is_debug: bool, path: String, _flags: int) -> void:
-	var path_lower: String = path.to_lower()
-	var is_macos: bool = "macos" in features
-	var is_zip: bool = path_lower.ends_with(".zip")
-
+	var platform: EditorExportPlatform = get_export_platform()
+	if platform.get_os_name() != "Web": return
+	
 	_features = features
-
-	if (is_zip and not is_macos) or path_lower.ends_with("pck"):
-		# "Export PCK/ZIP..." option, ignore, unless its MacOS, then
-		# we can't really tell that option apart
-		return
-
 	_path = path
+
 	var export_path: String = path.get_base_dir()
 
 	if not len(export_path):
